@@ -32,4 +32,12 @@ by('gate').onsubmit=async e=>{
  addEventListener('scroll',sync,{passive:true});if(links.some(a=>a.hash===location.hash))document.querySelector(location.hash).scrollIntoView();sync();
  }catch{by('status').textContent='Could not open the playbook. Check the code and try again.'}
 };
+// An access link carries the code only in the URL fragment, never in the request.
+const linkCode = /^#key=([A-Za-z0-9_-]{22}|[A-Za-z0-9_-]{32}|[A-Za-z0-9_-]{43})$/.exec(location.hash);
+if (linkCode) {
+ history.replaceState(null,'',location.pathname+location.search);
+ by('code').value=linkCode[1];
+ by('gate').requestSubmit();
+}
+
 </script></body></html>
